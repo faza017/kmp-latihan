@@ -1,0 +1,30 @@
+CREATE TABLE IF NOT EXISTS laporanEntity (
+    id TEXT NOT NULL PRIMARY KEY,
+    judul TEXT NOT NULL,
+    lokasi TEXT NOT NULL,
+    deskripsi TEXT NOT NULL,
+    urlFoto TEXT,
+    statusTipe TEXT NOT NULL,
+    statusCatatan TEXT,
+    waktu TEXT NOT NULL,
+    timestamp INTEGER NOT NULL
+);
+
+semua:
+SELECT *
+FROM laporanEntity
+ORDER BY timestamp DESC;
+
+byId:
+SELECT *
+FROM laporanEntity
+WHERE id = ?;
+
+simpan:
+INSERT OR REPLACE INTO laporanEntity(
+    id, judul, lokasi, deskripsi, urlFoto, statusTipe, statusCatatan, waktu, timestamp
+)
+VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?);
+
+hapusSemua:
+DELETE FROM laporanEntity;

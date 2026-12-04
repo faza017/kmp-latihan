@@ -1,0 +1,19 @@
+CREATE TABLE IF NOT EXISTS drafEntity (
+    id INTEGER NOT NULL PRIMARY KEY,
+    judul TEXT NOT NULL,
+    lokasi TEXT NOT NULL,
+    deskripsi TEXT NOT NULL,
+    diperbaruiPada INTEGER NOT NULL
+);
+
+ambilDraf:
+SELECT *
+FROM drafEntity
+WHERE id = 1;
+
+simpanDraf:
+INSERT OR REPLACE INTO drafEntity(id, judul, lokasi, deskripsi, diperbaruiPada)
+VALUES (1, ?, ?, ?, ?);
+
+hapusDraf:
+DELETE FROM drafEntity WHERE id = 1;
