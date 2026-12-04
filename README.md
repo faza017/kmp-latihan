@@ -22,10 +22,18 @@
 ### Pertemuan 3 (Compose Multiplatform, Layout, Modifier, LazyColumn, Collections)
 - `shared/src/commonMain/kotlin/com/example/laporkampus/ui/SapaanPelapor.kt`: `SapaanPelapor` dan `TombolAksi` (`Button`, `OutlinedButton`, `TextButton`)
 - `shared/src/commonMain/kotlin/com/example/laporkampus/ui/KomponenLaporan.kt`: `BarisLokasi` (`weight(2f)` / `weight(1f)`), `LabelStatus`, `FotoLaporan` (`Box` layering), `KotakUrutanPadding`, `KartuLaporan`
-- `shared/src/commonMain/kotlin/com/example/laporkampus/ui/LayarDaftar.kt`: `LayarDaftar` (`spacedBy`, `SpaceBetween`, `Center`), `DaftarDenganColumnForEach`, `LayarUtama` (`LazyColumn` dengan 200 contoh laporan, filter belum selesai, urutan terbaru di atas)
+- `shared/src/commonMain/kotlin/com/example/laporkampus/ui/LayarDaftar.kt`: `LayarDaftar` (`spacedBy`, `SpaceBetween`, `Center`), `DaftarDenganColumnForEach`, `LayarUtama`
 - `shared/src/commonMain/kotlin/com/example/laporkampus/util/Pertemuan3Util.kt`: fungsi `ulangi(kali, aksi)` dan `buatContohLaporan(200)`
 - `shared/src/commonMain/kotlin/com/example/laporkampus/model/Produk.kt`: latihan Collections `filter`, `sortedBy`, `map`
-- `shared/src/commonTest/kotlin/com/example/laporkampus/Pertemuan3Test.kt`: unit test untuk `ulangi`, 200 laporan, filter/sort, dan `Produk`
+
+### Pertemuan 4 (State, State Hoisting, ViewModel, MVVM, StateFlow)
+- `shared/src/commonMain/kotlin/com/example/laporkampus/ui/KolomTeks.kt`: komponen input *stateless* (`nilai` turun, `onUbah` naik)
+- `shared/src/commonMain/kotlin/com/example/laporkampus/ui/FormLaporanUiState.kt`: `UiState` dengan properti terhitung `galatJudul` (judul min. 3 huruf) dan `bisaKirim`
+- `shared/src/commonMain/kotlin/com/example/laporkampus/ui/FormLaporanViewModel.kt`: `ViewModel` dengan `StateFlow`, `ubahJudul`, `ubahLokasi`, `ubahDeskripsi`, `kosongkan`, dan `kirim`
+- `shared/src/commonMain/kotlin/com/example/laporkampus/ui/FormLaporanScreen.kt`: layar form terhubung ke `FormLaporanViewModel`
+- `shared/src/commonMain/kotlin/com/example/laporkampus/data/PenyimpananLaporan.kt`: `StateFlow` bersama untuk menyambungkan form ke daftar laporan
+- `shared/src/commonMain/kotlin/com/example/laporkampus/App.kt`: pergantian layar daftar/form dengan `if` dan `rememberSaveable`
+- `shared/src/commonTest/kotlin/com/example/laporkampus/Pertemuan4Test.kt`: unit test `FormLaporanUiState`, `FormLaporanViewModel`, `PenyimpananLaporan`, dan `StateFlow`
 
 ## Cara Menjalankan
 - **Desktop (JVM)**:
@@ -42,6 +50,9 @@
   ```
 
 ## Tangkapan Layar Aplikasi
+### Pertemuan 4 (LayarUtama + FAB Buat Laporan)
+![Screenshot P4 Desktop](screenshot-p4-desktop.png)
+
 ### Pertemuan 3 (LayarUtama Compose Multiplatform)
 ![Screenshot P3 Desktop](screenshot-p3-desktop.png)
 
