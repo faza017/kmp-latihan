@@ -14,6 +14,8 @@ data class Laporan(
     val deskripsi: String,
     val urlFoto: String? = null,
     val status: StatusLaporan = StatusLaporan.Menunggu,
+    val waktu: String = "Baru saja",
+    val timestamp: Long = 0L,
 )
 
 fun StatusLaporan.label(): String = when (this) {
@@ -26,3 +28,7 @@ fun StatusLaporan.label(): String = when (this) {
 fun Laporan.ringkas(): String = "[$id] $judul (${status.label()})"
 
 fun Laporan.adaFoto(): Boolean = !urlFoto.isNullOrBlank()
+
+fun List<Laporan>.laporanBelumSelesaiTerbaru(): List<Laporan> =
+    filter { it.status !is StatusLaporan.Selesai }
+        .sortedByDescending { it.timestamp }

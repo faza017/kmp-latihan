@@ -9,7 +9,7 @@ fun main() = application {
     Window(
         onCloseRequest = ::exitApplication,
         title = "LaporKampusKMP - M Faza Prasetyo",
-        state = rememberWindowState(width = 520.dp, height = 400.dp),
+        state = rememberWindowState(width = 520.dp, height = 740.dp),
     ) {
         App()
     }
