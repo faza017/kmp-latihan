@@ -7,9 +7,7 @@
 ## Ringkasan Implementasi
 
 ### Pertemuan 1 (`expect` / `actual`)
-- `shared/src/commonMain/kotlin/com/example/laporkampus/Platform.kt`: deklarasi `expect fun getPlatform(): Platform`
-- `shared/src/androidMain/kotlin/com/example/laporkampus/Platform.android.kt`: implementasi `actual fun getPlatform()` untuk Android
-- `shared/src/jvmMain/kotlin/com/example/laporkampus/Platform.jvm.kt`: implementasi `actual fun getPlatform()` untuk Desktop JVM
+- `Platform.kt`, `Platform.android.kt`, `Platform.jvm.kt`, `Greeting.kt`
 
 ### Pertemuan 2 (Model, Null Safety, Coroutines, Flow, OOP)
 - `model/Laporan.kt`, `model/PemesananLapangan.kt`, `model/NetworkResult.kt`
@@ -26,21 +24,31 @@
 
 ### Pertemuan 6 (HTTP, REST, DTO, Ktor Client, Repository Jaringan, 4 Keadaan Layar)
 - **Alamat API**: `https://jsonplaceholder.typicode.com` (`/posts`, `/posts/{id}`, `POST /posts`)
-- **Engine Ktor**: `ktor-client-okhttp` (`androidMain`) dan `ktor-client-cio` (`jvmMain`), plus `<uses-permission android:name="android.permission.INTERNET" />` di `AndroidManifest.xml`
-- `jaringan/StatusHttp.kt`: `artiStatus(kode)` termasuk cabang `3xx` (`300..399`)
-- `jaringan/PesanError.kt`: `pesanUntuk(galat)` untuk error jaringan/HTTP/serialisasi/mode pesawat
-- `jaringan/LaporanDto.kt` & `PemesananDto.kt`: DTO `@Serializable` + `keLaporan()`
-- `jaringan/LaporanApi.kt`: `buatClient()` (`ignoreUnknownKeys`, timeout 10 detik) dan `LaporanApi` (`ambilSemua`, `ambilSatu`, `kirim`)
-- `data/SumberLaporanJaringan.kt`: repository jaringan untuk muat daftar, ambil detail, dan kirim laporan (`"Laporan terkirim"`)
-- `ui/DaftarUiState.kt` & `DaftarViewModel.kt`: `sealed interface` dengan 4 keadaan (`Memuat`, `Kosong`, `Berhasil`, `Gagal`)
-- `shared/src/commonTest/kotlin/com/example/laporkampus/Pertemuan6Test.kt`: unit test REST/DTO, error `ignoreUnknownKeys = false`, dan Ktor live/offline
+- **Engine Ktor**: `ktor-client-okhttp` (`androidMain`) dan `ktor-client-cio` (`jvmMain`), plus izin `INTERNET`
+- `jaringan/StatusHttp.kt`, `jaringan/PesanError.kt`, `jaringan/LaporanDto.kt`, `jaringan/PemesananDto.kt`, `jaringan/LaporanApi.kt`
+- `data/SumberLaporanJaringan.kt`, `ui/DaftarUiState.kt`, `ui/DaftarViewModel.kt`
+
+### Pertemuan 8 (Fitur Platform, Izin Runtime, Kamera, dan Interface Palsu)
+- `platform/Getar.kt` (`expect fun vibrate()`) + `Getar.android.kt` + `Getar.jvm.kt`
+- `platform/LokasiKampus.kt`: `Gedung` dan `gedungTerdekat(x, y, daftar)`
+- `platform/Pemberitahu.kt`: `interface Pemberitahu` + `PemberitahuPalsu` (`mutableListOf<String>()`)
+- `platform/NotifikasiPemesanan.kt`: kontrak fitur platform kelompok (Notifikasi Pemesanan) + `NotifikasiPemesananPalsu`
+- `ui/TombolFoto.kt` + `TombolFoto.android.kt` (izin `CAMERA`, 3 jalur izin, tombol `Settings.ACTION_APPLICATION_DETAILS_SETTINGS`) + `TombolFoto.jvm.kt` (fallback Desktop)
+- `androidApp/src/main/AndroidManifest.xml`: `<uses-permission android:name="android.permission.CAMERA" />`
+- `shared/src/commonTest/kotlin/com/example/laporkampus/Pertemuan8Test.kt`
+
+## Tabel Pola Fitur Platform
+| Fitur | Diminta Kapan | Jika Ditolak | Di Desktop (JVM) | Versi Palsu (Unit Test) |
+|---|---|---|---|---|
+| Kamera / Foto Bukti (`TombolFoto`) | Saat tombol ambil foto diklik (`Manifest.permission.CAMERA`) | Tampilkan alasan lalu arahkan ke `Settings.ACTION_APPLICATION_DETAILS_SETTINGS` | Fallback file/tombol Desktop + `Toolkit.beep()` | Mengembalikan nama file foto contoh |
+| Notifikasi Pengingat (`NotifikasiPemesanan` / `Pemberitahu`) | Saat pemesanan dikonfirmasi / laporan dikirim (`POST_NOTIFICATIONS` Android 13+) | Jadwal tetap tersimpan tanpa pop-up notifikasi sistem | Log konsol / toast non-blocking | `NotifikasiPemesananPalsu` / `PemberitahuPalsu` (`MutableList`) |
 
 ## Peta Navigasi
 ```text
 NavigationBar (pindahTab: popUpTo startDestination + saveState + launchSingleTop + restoreState)
  ├── RuteDaftar (LayarUtama: Memuat / Kosong / Berhasil / Gagal + Coba lagi)
  │    ├── klik KartuLaporan ──> RuteDetail(id) (LayarDetail) ── Kembali ──> RuteDaftar
- │    └── klik + Buat Laporan ─> RuteForm (FormLaporanScreen -> sumber.kirim) ── "Laporan terkirim" ─> RuteDaftar
+ │    └── klik + Buat Laporan ─> RuteForm (FormLaporanScreen + TombolFoto) ── "Laporan terkirim" ─> RuteDaftar
  ├── RutePeta (LayarPeta)
  │    └── klik lokasi ────────> RuteDetail(id) (LayarDetail) ── Kembali ──> RutePeta
  └── RuteProfil (LayarProfil)

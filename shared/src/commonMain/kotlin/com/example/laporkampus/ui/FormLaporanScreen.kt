@@ -17,6 +17,9 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontWeight
@@ -34,6 +37,7 @@ fun FormLaporanScreen(
     modifier: Modifier = Modifier,
 ) {
     val state by viewModel.uiState.collectAsState()
+    var namaFoto by remember { mutableStateOf<String?>(null) }
 
     LaunchedEffect(state.pesanSukses) {
         if (state.pesanSukses == "Laporan terkirim") {
@@ -84,6 +88,15 @@ fun FormLaporanScreen(
             banyakBaris = true,
         )
 
+        TombolFoto(onFotoDiambil = { namaFoto = it })
+        namaFoto?.let { foto ->
+            Text(
+                text = "Foto terlampir: $foto",
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.primary,
+            )
+        }
+
         state.pesanGalat?.let { galat ->
             Text(
                 text = galat,
@@ -104,7 +117,10 @@ fun FormLaporanScreen(
                 Text(if (state.sedangMengirim) "Mengirim..." else "Kirim Laporan")
             }
             OutlinedButton(
-                onClick = viewModel::kosongkan,
+                onClick = {
+                    namaFoto = null
+                    viewModel.kosongkan()
+                },
                 enabled = !state.sedangMengirim,
             ) {
                 Text("Kosongkan")
