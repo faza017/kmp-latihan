@@ -19,6 +19,8 @@ fun buatClient(abaikanFieldAsing: Boolean = true): HttpClient = HttpClient {
             Json {
                 ignoreUnknownKeys = abaikanFieldAsing
                 isLenient = true
+                encodeDefaults = true
+                explicitNulls = false
             },
         )
     }

@@ -6,42 +6,23 @@
 
 ## Ringkasan Implementasi
 
-### Pertemuan 1 (`expect` / `actual`)
-- `Platform.kt`, `Platform.android.kt`, `Platform.jvm.kt`, `Greeting.kt`
+### Pertemuan 1 – 8
+- **P1 (`expect`/`actual`)**: `Platform.kt`, `Platform.android.kt`, `Platform.jvm.kt`, `Greeting.kt`
+- **P2 (Model, Coroutines, Flow, OOP)**: `Laporan.kt`, `PemesananLapangan.kt`, `NetworkResult.kt`, `LaporanCoroutines.kt`, `SumberLaporanPalsu.kt`
+- **P3 (Compose Layout, Modifier, LazyColumn)**: `SapaanPelapor.kt`, `KomponenLaporan.kt`, `LayarDaftar.kt`, `Pertemuan3Util.kt`, `Produk.kt`
+- **P4 (State, State Hoisting, ViewModel, StateFlow)**: `KolomTeks.kt`, `FormLaporanUiState.kt`, `FormLaporanViewModel.kt`, `FormLaporanScreen.kt`, `PenyimpananLaporan.kt`
+- **P5 (Navigation Compose, `@Serializable` Routes, BottomBar, Detail)**: `Rute.kt`, `DetailUiState.kt`, `DetailViewModel.kt`, `LayarDetail.kt`, `LayarTabTambahan.kt`
+- **P6 (HTTP, REST, DTO, Ktor Client, 4 Keadaan Layar)**: `StatusHttp.kt`, `PesanError.kt`, `LaporanDto.kt`, `PemesananDto.kt`, `LaporanApi.kt`, `SumberLaporanJaringan.kt`, `DaftarUiState.kt`, `DaftarViewModel.kt`
+- **P8 (Fitur Platform, Izin `CAMERA`, Interface Palsu)**: `Getar.kt`, `LokasiKampus.kt`, `Pemberitahu.kt`, `NotifikasiPemesanan.kt`, `TombolFoto.kt`
 
-### Pertemuan 2 (Model, Null Safety, Coroutines, Flow, OOP)
-- `model/Laporan.kt`, `model/PemesananLapangan.kt`, `model/NetworkResult.kt`
-- `coroutines/LaporanCoroutines.kt`, `flow/SumberLaporanPalsu.kt`
-
-### Pertemuan 3 (Compose Multiplatform, Layout, Modifier, LazyColumn, Collections)
-- `ui/SapaanPelapor.kt`, `ui/KomponenLaporan.kt`, `ui/LayarDaftar.kt`, `util/Pertemuan3Util.kt`, `model/Produk.kt`
-
-### Pertemuan 4 (State, State Hoisting, ViewModel, MVVM, StateFlow)
-- `ui/KolomTeks.kt`, `ui/FormLaporanUiState.kt`, `ui/FormLaporanViewModel.kt`, `ui/FormLaporanScreen.kt`, `data/PenyimpananLaporan.kt`
-
-### Pertemuan 5 (Navigation Compose, `@Serializable` Routes, BottomBar, Detail Screen)
-- `navigasi/Rute.kt`, `ui/DetailUiState.kt`, `ui/DetailViewModel.kt`, `ui/LayarDetail.kt`, `ui/LayarTabTambahan.kt`, `App.kt`
-
-### Pertemuan 6 (HTTP, REST, DTO, Ktor Client, Repository Jaringan, 4 Keadaan Layar)
-- **Alamat API**: `https://jsonplaceholder.typicode.com` (`/posts`, `/posts/{id}`, `POST /posts`)
-- **Engine Ktor**: `ktor-client-okhttp` (`androidMain`) dan `ktor-client-cio` (`jvmMain`), plus izin `INTERNET`
-- `jaringan/StatusHttp.kt`, `jaringan/PesanError.kt`, `jaringan/LaporanDto.kt`, `jaringan/PemesananDto.kt`, `jaringan/LaporanApi.kt`
-- `data/SumberLaporanJaringan.kt`, `ui/DaftarUiState.kt`, `ui/DaftarViewModel.kt`
-
-### Pertemuan 8 (Fitur Platform, Izin Runtime, Kamera, dan Interface Palsu)
-- `platform/Getar.kt` (`expect fun vibrate()`) + `Getar.android.kt` + `Getar.jvm.kt`
-- `platform/LokasiKampus.kt`: `Gedung` dan `gedungTerdekat(x, y, daftar)`
-- `platform/Pemberitahu.kt`: `interface Pemberitahu` + `PemberitahuPalsu` (`mutableListOf<String>()`)
-- `platform/NotifikasiPemesanan.kt`: kontrak fitur platform kelompok (Notifikasi Pemesanan) + `NotifikasiPemesananPalsu`
-- `ui/TombolFoto.kt` + `TombolFoto.android.kt` (izin `CAMERA`, 3 jalur izin, tombol `Settings.ACTION_APPLICATION_DETAILS_SETTINGS`) + `TombolFoto.jvm.kt` (fallback Desktop)
-- `androidApp/src/main/AndroidManifest.xml`: `<uses-permission android:name="android.permission.CAMERA" />`
-- `shared/src/commonTest/kotlin/com/example/laporkampus/Pertemuan8Test.kt`
-
-## Tabel Pola Fitur Platform
-| Fitur | Diminta Kapan | Jika Ditolak | Di Desktop (JVM) | Versi Palsu (Unit Test) |
-|---|---|---|---|---|
-| Kamera / Foto Bukti (`TombolFoto`) | Saat tombol ambil foto diklik (`Manifest.permission.CAMERA`) | Tampilkan alasan lalu arahkan ke `Settings.ACTION_APPLICATION_DETAILS_SETTINGS` | Fallback file/tombol Desktop + `Toolkit.beep()` | Mengembalikan nama file foto contoh |
-| Notifikasi Pengingat (`NotifikasiPemesanan` / `Pemberitahu`) | Saat pemesanan dikonfirmasi / laporan dikirim (`POST_NOTIFICATIONS` Android 13+) | Jadwal tetap tersimpan tanpa pop-up notifikasi sistem | Log konsol / toast non-blocking | `NotifikasiPemesananPalsu` / `PemberitahuPalsu` (`MutableList`) |
+### Pertemuan 9 (Prompt 4 Bagian, Structured Output Gemini, `AsistenPalsu`/`Gemini`/`Gagal`, `LayarAsisten`)
+- `ai/PromptBuilder.kt`: `susunPromptLaporan` & `susunPromptPemesanan` (4 bagian: Peran, Tugas, Batasan & Keamanan anti *prompt injection*, Format Keluaran)
+- `ai/GeminiDto.kt`: `Skema`, `SKEMA_SARAN`, `SaranLaporan`, `GeminiRequest`, `GeminiGenerationConfig`, `GeminiResponse`
+- `ai/AsistenLaporan.kt`: kontrak `AsistenLaporan` dengan `AsistenPalsu`, `AsistenGemini` (model `gemini-2.5-flash`), dan `AsistenGagal`
+- `ui/AsistenUiState.kt`, `ui/AsistenViewModel.kt`, `ui/LayarAsisten.kt` (`KartuSaran` + 4 keadaan `Awal`, `Memuat`, `Berhasil`, `Gagal`)
+- `navigasi/Rute.kt` & `App.kt`: tab keempat `Asisten` (`RuteAsisten`)
+- `shared/src/commonTest/kotlin/com/example/laporkampus/Pertemuan9Test.kt`: 10 kasus uji termasuk ketahanan *prompt injection* dan `AsistenGagal`
+- **Keamanan Kunci API**: tidak ada kunci API asli yang disimpan di kode sumber atau di-commit ke Git (`local.properties` diabaikan oleh `.gitignore`).
 
 ## Peta Navigasi
 ```text
@@ -51,26 +32,14 @@ NavigationBar (pindahTab: popUpTo startDestination + saveState + launchSingleTop
  │    └── klik + Buat Laporan ─> RuteForm (FormLaporanScreen + TombolFoto) ── "Laporan terkirim" ─> RuteDaftar
  ├── RutePeta (LayarPeta)
  │    └── klik lokasi ────────> RuteDetail(id) (LayarDetail) ── Kembali ──> RutePeta
+ ├── RuteAsisten (LayarAsisten: Awal / Memuat / Berhasil KartuSaran / Gagal)
+ │    └── klik Gunakan Saran ─> RuteForm
  └── RuteProfil (LayarProfil)
 ```
 
-## Cara Menjalankan
-- **Desktop (JVM)**:
-  ```bash
-  ./gradlew :desktopApp:run
-  ```
-- **Build Android Debug APK**:
-  ```bash
-  ./gradlew :androidApp:assembleDebug
-  ```
-- **Unit Test (`commonTest` / `jvmTest`)**:
-  ```bash
-  ./gradlew :shared:jvmTest
-  ```
-
 ## Tangkapan Layar Aplikasi
+### Pertemuan 9 (NavigationBar 4 Tab + Asisten)
+![Screenshot P9 Desktop](screenshot-p9-desktop.png)
+
 ### Pertemuan 6 (Data API Live via Ktor Client)
 ![Screenshot P6 Desktop](screenshot-p6-desktop.png)
-
-### Pertemuan 5 (Navigation Compose + BottomBar 3 Tab)
-![Screenshot P5 Desktop](screenshot-p5-desktop.png)

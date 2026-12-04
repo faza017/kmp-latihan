@@ -17,6 +17,9 @@ data object RuteForm
 data object RutePeta
 
 @Serializable
+data object RuteAsisten
+
+@Serializable
 data object RuteProfil
 
 fun pindahTab(navController: NavHostController, tujuan: Any) {
