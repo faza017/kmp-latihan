@@ -22,14 +22,18 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
-import androidx.lifecycle.viewmodel.compose.viewModel
 import com.example.laporkampus.model.StatusLaporan
+import org.koin.compose.viewmodel.koinViewModel
+import org.koin.core.parameter.parametersOf
 
 @Composable
 fun LayarDetail(
     id: String,
     onKembali: () -> Unit,
-    viewModel: DetailViewModel = viewModel(key = "detail-$id") { DetailViewModel(id = id) },
+    viewModel: DetailViewModel = koinViewModel(
+        key = "detail-$id",
+        parameters = { parametersOf(id) },
+    ),
     modifier: Modifier = Modifier,
 ) {
     val state by viewModel.uiState.collectAsState()

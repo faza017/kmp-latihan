@@ -9,7 +9,7 @@ import kotlinx.coroutines.CancellationException
 class SumberLaporanJaringan(
     private val api: LaporanApi = LaporanApi(),
     private val penyimpanan: PenyimpananLaporan = PenyimpananLaporan,
-) {
+) : SumberKirimLaporan {
     suspend fun muatSemua(): Result<List<Laporan>> = try {
         val hasil = api.ambilSemua().take(20).map { it.keLaporan() }
         penyimpanan.gantiDaftar(hasil)
@@ -28,7 +28,7 @@ class SumberLaporanJaringan(
         Result.failure(e)
     }
 
-    suspend fun kirim(
+    override suspend fun kirim(
         judul: String,
         lokasi: String,
         deskripsi: String,

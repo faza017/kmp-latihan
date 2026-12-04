@@ -3,7 +3,7 @@ package com.example.laporkampus.ui
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.example.laporkampus.data.PenyimpananLaporan
-import com.example.laporkampus.data.SumberLaporanJaringan
+import com.example.laporkampus.data.SumberKirimLaporan
 import com.example.laporkampus.data.SumberLaporanOffline
 import com.example.laporkampus.jaringan.pesanUntuk
 import kotlinx.coroutines.CoroutineScope
@@ -15,7 +15,7 @@ import kotlinx.coroutines.launch
 
 class FormLaporanViewModel(
     private val penyimpanan: PenyimpananLaporan = PenyimpananLaporan,
-    private val sumberJaringan: SumberLaporanJaringan? = null,
+    private val sumberJaringan: SumberKirimLaporan? = null,
     scope: CoroutineScope? = null,
     private val sumberOffline: SumberLaporanOffline? = null,
 ) : ViewModel() {

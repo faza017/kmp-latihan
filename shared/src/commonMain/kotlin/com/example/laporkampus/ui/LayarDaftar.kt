@@ -27,9 +27,9 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
-import androidx.lifecycle.viewmodel.compose.viewModel
 import com.example.laporkampus.model.Laporan
 import com.example.laporkampus.model.laporanBelumSelesaiTerbaru
+import org.koin.compose.viewmodel.koinViewModel
 
 enum class ModeSusunan {
     SpacedBy,
@@ -84,7 +84,7 @@ fun DaftarDenganColumnForEach(
 fun LayarUtama(
     onTambahLaporan: () -> Unit = {},
     onPilihLaporan: (Laporan) -> Unit = {},
-    daftarViewModel: DaftarViewModel = viewModel { DaftarViewModel() },
+    daftarViewModel: DaftarViewModel = koinViewModel(),
     modifier: Modifier = Modifier,
 ) {
     val daftarState by daftarViewModel.uiState.collectAsState()

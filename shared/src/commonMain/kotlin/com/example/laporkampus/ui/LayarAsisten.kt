@@ -26,9 +26,8 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
-import androidx.lifecycle.viewmodel.compose.viewModel
-import com.example.laporkampus.ai.AsistenPalsu
 import com.example.laporkampus.ai.SaranLaporan
+import org.koin.compose.viewmodel.koinViewModel
 
 @Composable
 fun KartuSaran(
@@ -118,8 +117,7 @@ fun KartuSaran(
 @Composable
 fun LayarAsisten(
     onGunakanSaran: (SaranLaporan) -> Unit = {},
-    // Ganti satu baris AsistenPalsu() -> AsistenGemini(apiKey) jika memakai kunci live
-    viewModel: AsistenViewModel = viewModel { AsistenViewModel(AsistenPalsu()) },
+    viewModel: AsistenViewModel = koinViewModel(),
     modifier: Modifier = Modifier,
 ) {
     val deskripsi by viewModel.deskripsi.collectAsState()

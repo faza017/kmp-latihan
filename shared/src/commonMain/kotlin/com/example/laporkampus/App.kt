@@ -17,6 +17,7 @@ import androidx.navigation.compose.composable
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
 import androidx.navigation.toRoute
+import com.example.laporkampus.di.modulAplikasi
 import com.example.laporkampus.navigasi.RuteAsisten
 import com.example.laporkampus.navigasi.RuteDaftar
 import com.example.laporkampus.navigasi.RuteDetail
@@ -30,6 +31,7 @@ import com.example.laporkampus.ui.LayarDetail
 import com.example.laporkampus.ui.LayarPeta
 import com.example.laporkampus.ui.LayarProfil
 import com.example.laporkampus.ui.LayarUtama
+import org.koin.compose.KoinApplication
 
 private data class TabNavigasi(
     val label: String,
@@ -40,7 +42,8 @@ private data class TabNavigasi(
 
 @Composable
 fun App() {
-    MaterialTheme {
+    KoinApplication(application = { modules(modulAplikasi) }) {
+        MaterialTheme {
         val navController = rememberNavController()
         val backStackEntry by navController.currentBackStackEntryAsState()
         val tujuanSaatIni = backStackEntry?.destination
@@ -120,5 +123,6 @@ fun App() {
                 }
             }
         }
+    }
     }
 }

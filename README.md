@@ -3,6 +3,7 @@
 - **Nama**: M Faza Prasetyo
 - **NIM**: 124140204
 - **Target terverifikasi**: Desktop (JVM) dijalankan, Android (`:androidApp:assembleDebug`) berhasil di-build
+- **Code Coverage (`:shared:koverLog`)**: `47.8488%` (45 unit & UI test lulus di `:shared:jvmTest`)
 
 ## Ringkasan Implementasi
 
@@ -13,27 +14,23 @@
 - **P4 (State, State Hoisting, ViewModel, StateFlow)**: `KolomTeks.kt`, `FormLaporanUiState.kt`, `FormLaporanViewModel.kt`, `FormLaporanScreen.kt`, `PenyimpananLaporan.kt`
 - **P5 (Navigation Compose, `@Serializable` Routes, BottomBar, Detail)**: `Rute.kt`, `DetailUiState.kt`, `DetailViewModel.kt`, `LayarDetail.kt`, `LayarTabTambahan.kt`
 - **P6 (HTTP, REST, DTO, Ktor Client, 4 Keadaan Layar)**: `StatusHttp.kt`, `PesanError.kt`, `LaporanDto.kt`, `PemesananDto.kt`, `LaporanApi.kt`, `SumberLaporanJaringan.kt`, `DaftarUiState.kt`, `DaftarViewModel.kt`
-- **P7 (Offline-First SQLDelight & Draf Otomatis)**:
-  - `sqldelight/com/example/laporkampus/db/Laporan.sq` (`semua`, `byId`, `simpan`, `hapusSemua`) & `Draf.sq` (`ambilDraf`, `simpanDraf`, `hapusDraf`)
-  - `db/DriverFactory.kt` (`expect`/`actual` Android `AndroidSqliteDriver` & Desktop JVM SQLite berkas `~/.laporkampus/lapor_kampus.db`)
-  - `data/SumberLaporanOffline.kt`: `pantauSemua()`, `segarkan()` (ambil jaringan dulu baru transaksi lokal agar data aman saat mode pesawat), serta kelola draf form
-  - `ui/FormLaporanViewModel.kt`: integrasi opsional penyimpanan & pemulihan draf otomatis
-  - `shared/src/jvmTest/kotlin/com/example/laporkampus/Pertemuan7Test.kt`: uji `simpan` 2x + `executeAsList()`, persistensi berkas SQLite Desktop antar-sesi, dan ketahanan mode pesawat
+- **P7 (Offline-First SQLDelight & Draf Otomatis)**: `Laporan.sq`, `Draf.sq`, `DriverFactory.kt`, `SumberLaporanOffline.kt`, draf otomatis `FormLaporanViewModel`
 - **P8 (Fitur Platform, Izin `CAMERA`, Interface Palsu)**: `Getar.kt`, `LokasiKampus.kt`, `Pemberitahu.kt`, `NotifikasiPemesanan.kt`, `TombolFoto.kt`
 - **P9 (Prompt 4 Bagian, Structured Output Gemini, `AsistenPalsu`/`Gemini`/`Gagal`, `LayarAsisten`)**: `PromptBuilder.kt`, `GeminiDto.kt`, `AsistenLaporan.kt`, `AsistenUiState.kt`, `AsistenViewModel.kt`, `LayarAsisten.kt`
 
-## Peta Navigasi
-```text
-NavigationBar (pindahTab: popUpTo startDestination + saveState + launchSingleTop + restoreState)
- ├── RuteDaftar (LayarUtama: Memuat / Kosong / Berhasil / Gagal + Coba lagi)
- │    ├── klik KartuLaporan ──> RuteDetail(id) (LayarDetail) ── Kembali ──> RuteDaftar
- │    └── klik + Buat Laporan ─> RuteForm (FormLaporanScreen + TombolFoto) ── "Laporan terkirim" ─> RuteDaftar
- ├── RutePeta (LayarPeta)
- │    └── klik lokasi ────────> RuteDetail(id) (LayarDetail) ── Kembali ──> RutePeta
- ├── RuteAsisten (LayarAsisten: Awal / Memuat / Berhasil KartuSaran / Gagal)
- │    └── klik Gunakan Saran ─> RuteForm
- └── RuteProfil (LayarProfil)
-```
+### Pertemuan 10 (Unit Test, Fake, Compose UI Test, Koin DI, Kover Coverage)
+- `data/SumberKirimLaporan.kt`: kontrak `SumberKirimLaporan`, `SumberLaporanPalsuUji`, dan `SumberPemesananUji` (fake tema kelompok dengan mode gagal yang bisa diatur)
+- `di/ModulAplikasi.kt`: modul Koin `dataModule`, `uiModule`, dan `modulAplikasi`, dipasang lewat `KoinApplication` di `App.kt` dan `koinViewModel()` di setiap layar (`LayarUtama`, `FormLaporanScreen`, `LayarDetail`, `LayarAsisten`)
+- `latihan/LatihanP10.kt`: kelas latihan `Counter`, `LogSink`, `FakeLogSink`, `SessionLogger`, dan `latihanKoinModule`
+- `commonTest/Pertemuan10Test.kt`: 4 test AAA `bisaKirim`, fake `SumberPemesananUji`, 2 test `FormLaporanViewModel`, 3 test `AsistenViewModel`
+- `commonTest/ModulAplikasiTest.kt`: uji DI Koin dengan `modulUji` dan `stopKoin()`
+- `commonTest/HandsOnP10Test.kt`: `CounterTest`, `SessionLoggerTest`, dan `KoinModuleTest`
+- `jvmTest/FormLaporanUiTest.kt`: UI test Compose Multiplatform memakai `runComposeUiTest`
+
+## Cara Menjalankan
+- **Desktop (JVM)**: `./gradlew :desktopApp:run`
+- **Unit Test & Coverage**: `./gradlew :shared:jvmTest :shared:koverLog`
+- **Build Android Debug APK**: `./gradlew :androidApp:assembleDebug`
 
 ## Tangkapan Layar Aplikasi
 ### Pertemuan 9 (NavigationBar 4 Tab + Asisten)

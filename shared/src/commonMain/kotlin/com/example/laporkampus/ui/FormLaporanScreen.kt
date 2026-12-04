@@ -24,14 +24,11 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
-import androidx.lifecycle.viewmodel.compose.viewModel
-import com.example.laporkampus.data.SumberLaporanJaringan
+import org.koin.compose.viewmodel.koinViewModel
 
 @Composable
 fun FormLaporanScreen(
-    viewModel: FormLaporanViewModel = viewModel {
-        FormLaporanViewModel(sumberJaringan = SumberLaporanJaringan())
-    },
+    viewModel: FormLaporanViewModel = koinViewModel(),
     onKembali: () -> Unit,
     onSelesai: () -> Unit = onKembali,
     modifier: Modifier = Modifier,
