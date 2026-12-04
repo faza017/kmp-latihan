@@ -36,6 +36,10 @@ class FormLaporanViewModel(
         _uiState.value = FormLaporanUiState()
     }
 
+    fun tandaiSelesaiDiproses() {
+        _uiState.update { it.copy(berhasilDikirim = false) }
+    }
+
     fun kirim(onBerhasil: () -> Unit = {}) {
         val saatIni = _uiState.value
         if (!saatIni.bisaKirim) {

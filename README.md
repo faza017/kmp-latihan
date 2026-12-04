@@ -29,11 +29,28 @@
 ### Pertemuan 4 (State, State Hoisting, ViewModel, MVVM, StateFlow)
 - `shared/src/commonMain/kotlin/com/example/laporkampus/ui/KolomTeks.kt`: komponen input *stateless* (`nilai` turun, `onUbah` naik)
 - `shared/src/commonMain/kotlin/com/example/laporkampus/ui/FormLaporanUiState.kt`: `UiState` dengan properti terhitung `galatJudul` (judul min. 3 huruf) dan `bisaKirim`
-- `shared/src/commonMain/kotlin/com/example/laporkampus/ui/FormLaporanViewModel.kt`: `ViewModel` dengan `StateFlow`, `ubahJudul`, `ubahLokasi`, `ubahDeskripsi`, `kosongkan`, dan `kirim`
-- `shared/src/commonMain/kotlin/com/example/laporkampus/ui/FormLaporanScreen.kt`: layar form terhubung ke `FormLaporanViewModel`
-- `shared/src/commonMain/kotlin/com/example/laporkampus/data/PenyimpananLaporan.kt`: `StateFlow` bersama untuk menyambungkan form ke daftar laporan
-- `shared/src/commonMain/kotlin/com/example/laporkampus/App.kt`: pergantian layar daftar/form dengan `if` dan `rememberSaveable`
-- `shared/src/commonTest/kotlin/com/example/laporkampus/Pertemuan4Test.kt`: unit test `FormLaporanUiState`, `FormLaporanViewModel`, `PenyimpananLaporan`, dan `StateFlow`
+- `shared/src/commonMain/kotlin/com/example/laporkampus/ui/FormLaporanViewModel.kt`: `ViewModel` dengan `StateFlow` dan `tandaiSelesaiDiproses()`
+- `shared/src/commonMain/kotlin/com/example/laporkampus/ui/FormLaporanScreen.kt`: form terhubung ke `FormLaporanViewModel` + `LaunchedEffect`
+- `shared/src/commonMain/kotlin/com/example/laporkampus/data/PenyimpananLaporan.kt`: `StateFlow` bersama (`daftar`, `cariLaporan(id)`, `ubahStatus(id, statusBaru)`, `tambah`)
+
+### Pertemuan 5 (Navigation Compose, `@Serializable` Routes, BottomBar, Detail Screen)
+- `shared/src/commonMain/kotlin/com/example/laporkampus/navigasi/Rute.kt`: 5 rute bertipe (`RuteDaftar`, `RuteDetail(id)`, `RuteForm`, `RutePeta`, `RuteProfil`) + `pindahTab()`
+- `shared/src/commonMain/kotlin/com/example/laporkampus/ui/DetailUiState.kt` & `DetailViewModel.kt`: 3 keadaan (`Memuat`, `Ada`, `TidakDitemukan`) dengan pengamatan reaktif `cariLaporan(id)`
+- `shared/src/commonMain/kotlin/com/example/laporkampus/ui/LayarDetail.kt`: layar detail laporan + tombol ubah status (`Diproses` / `Selesai`)
+- `shared/src/commonMain/kotlin/com/example/laporkampus/ui/LayarTabTambahan.kt`: `LayarPeta` dan `LayarProfil` untuk menu bawah 3 tab
+- `shared/src/commonMain/kotlin/com/example/laporkampus/App.kt`: `NavHost`, `NavigationBar` 3 tab, serta ekstraksi parameter dengan `toRoute<RuteDetail>()`
+- `shared/src/commonTest/kotlin/com/example/laporkampus/Pertemuan5Test.kt`: unit test serialisasi rute, `DetailViewModel`, dan `tandaiSelesaiDiproses()`
+
+## Peta Navigasi
+```text
+NavigationBar (pindahTab: popUpTo startDestination + saveState + launchSingleTop + restoreState)
+ ├── RuteDaftar (LayarUtama)
+ │    ├── klik KartuLaporan ──> RuteDetail(id) (LayarDetail) ── Kembali ──> RuteDaftar
+ │    └── klik + Buat Laporan ─> RuteForm (FormLaporanScreen) ── selesai ─> RuteDaftar
+ ├── RutePeta (LayarPeta)
+ │    └── klik lokasi ────────> RuteDetail(id) (LayarDetail) ── Kembali ──> RutePeta
+ └── RuteProfil (LayarProfil)
+```
 
 ## Cara Menjalankan
 - **Desktop (JVM)**:
@@ -50,6 +67,9 @@
   ```
 
 ## Tangkapan Layar Aplikasi
+### Pertemuan 5 (Navigation Compose + BottomBar 3 Tab)
+![Screenshot P5 Desktop](screenshot-p5-desktop.png)
+
 ### Pertemuan 4 (LayarUtama + FAB Buat Laporan)
 ![Screenshot P4 Desktop](screenshot-p4-desktop.png)
 

@@ -14,6 +14,7 @@ import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
@@ -26,9 +27,17 @@ import androidx.lifecycle.viewmodel.compose.viewModel
 fun FormLaporanScreen(
     viewModel: FormLaporanViewModel = viewModel { FormLaporanViewModel() },
     onKembali: () -> Unit,
+    onSelesai: () -> Unit = onKembali,
     modifier: Modifier = Modifier,
 ) {
     val state by viewModel.uiState.collectAsState()
+
+    LaunchedEffect(state.berhasilDikirim) {
+        if (state.berhasilDikirim) {
+            viewModel.tandaiSelesaiDiproses()
+            onSelesai()
+        }
+    }
 
     Column(
         modifier = modifier
@@ -85,7 +94,7 @@ fun FormLaporanScreen(
             horizontalArrangement = Arrangement.spacedBy(10.dp),
         ) {
             Button(
-                onClick = { viewModel.kirim(onBerhasil = onKembali) },
+                onClick = { viewModel.kirim() },
                 enabled = state.bisaKirim,
                 modifier = Modifier.weight(1f),
             ) {

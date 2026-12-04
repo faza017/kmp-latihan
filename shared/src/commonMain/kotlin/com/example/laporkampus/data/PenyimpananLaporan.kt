@@ -3,14 +3,34 @@ package com.example.laporkampus.data
 import com.example.laporkampus.model.Laporan
 import com.example.laporkampus.model.StatusLaporan
 import com.example.laporkampus.util.buatContohLaporan
+import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.update
 
 object PenyimpananLaporan {
     private val _daftar = MutableStateFlow(buatContohLaporan(200))
     val daftar: StateFlow<List<Laporan>> = _daftar.asStateFlow()
+
+    fun cariLaporan(id: String): Flow<Laporan?> =
+        daftar.map { list -> list.find { it.id == id } }
+
+    fun ubahStatus(id: String, statusBaru: StatusLaporan): Boolean {
+        var ditemukan = false
+        _daftar.update { list ->
+            list.map { item ->
+                if (item.id == id) {
+                    ditemukan = true
+                    item.copy(status = statusBaru)
+                } else {
+                    item
+                }
+            }
+        }
+        return ditemukan
+    }
 
     fun tambah(judul: String, lokasi: String, deskripsi: String): Laporan {
         val saatIni = _daftar.value

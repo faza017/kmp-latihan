@@ -79,6 +79,7 @@ fun DaftarDenganColumnForEach(
 @Composable
 fun LayarUtama(
     onTambahLaporan: () -> Unit = {},
+    onPilihLaporan: (Laporan) -> Unit = {},
     modifier: Modifier = Modifier,
 ) {
     val semuaLaporan by PenyimpananLaporan.daftar.collectAsState()
@@ -143,11 +144,14 @@ fun LayarUtama(
                     items = daftarTampil,
                     key = { it.id },
                 ) { item ->
-                    when {
-                        modeRingkas -> KartuLaporan(laporan = item, ringkas = true, onKlik = { laporanDipilih = it })
-                        item.id.endsWith("2") -> KartuLaporan(laporan = item)
-                        else -> KartuLaporan(laporan = item, ringkas = false, onKlik = { laporanDipilih = it })
-                    }
+                    KartuLaporan(
+                        laporan = item,
+                        ringkas = modeRingkas,
+                        onKlik = {
+                            laporanDipilih = it
+                            onPilihLaporan(it)
+                        },
+                    )
                 }
             }
         }
