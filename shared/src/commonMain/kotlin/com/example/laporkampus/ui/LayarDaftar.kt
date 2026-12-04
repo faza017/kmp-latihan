@@ -1,6 +1,7 @@
 package com.example.laporkampus.ui
 
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.fillMaxSize
@@ -10,6 +11,8 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.Button
+import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExtendedFloatingActionButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
@@ -20,10 +23,11 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
-import com.example.laporkampus.data.PenyimpananLaporan
+import androidx.lifecycle.viewmodel.compose.viewModel
 import com.example.laporkampus.model.Laporan
 import com.example.laporkampus.model.laporanBelumSelesaiTerbaru
 
@@ -80,20 +84,13 @@ fun DaftarDenganColumnForEach(
 fun LayarUtama(
     onTambahLaporan: () -> Unit = {},
     onPilihLaporan: (Laporan) -> Unit = {},
+    daftarViewModel: DaftarViewModel = viewModel { DaftarViewModel() },
     modifier: Modifier = Modifier,
 ) {
-    val semuaLaporan by PenyimpananLaporan.daftar.collectAsState()
+    val daftarState by daftarViewModel.uiState.collectAsState()
     var hanyaBelumSelesai by remember { mutableStateOf(true) }
     var modeRingkas by remember { mutableStateOf(false) }
     var laporanDipilih by remember { mutableStateOf<Laporan?>(null) }
-
-    val daftarTampil = remember(semuaLaporan, hanyaBelumSelesai) {
-        if (hanyaBelumSelesai) {
-            semuaLaporan.laporanBelumSelesaiTerbaru()
-        } else {
-            semuaLaporan.sortedByDescending { it.timestamp }
-        }
-    }
 
     Scaffold(
         modifier = modifier.fillMaxSize(),
@@ -112,46 +109,109 @@ fun LayarUtama(
         ) {
             SapaanPelapor()
 
-            TombolAksi(
-                labelUtama = if (hanyaBelumSelesai) "Belum Selesai (${daftarTampil.size})" else "Semua (${daftarTampil.size})",
-                labelSekunder = if (modeRingkas) "Mode Lengkap" else "Mode Ringkas",
-                labelTeks = "Reset",
-                onUtama = { hanyaBelumSelesai = !hanyaBelumSelesai },
-                onSekunder = { modeRingkas = !modeRingkas },
-                onTeks = {
-                    hanyaBelumSelesai = true
-                    modeRingkas = false
-                    laporanDipilih = null
-                },
-            )
+            when (val state = daftarState) {
+                DaftarUiState.Memuat -> {
+                    Box(
+                        modifier = Modifier.fillMaxWidth().weight(1f),
+                        contentAlignment = Alignment.Center,
+                    ) {
+                        Column(
+                            horizontalAlignment = Alignment.CenterHorizontally,
+                            verticalArrangement = Arrangement.spacedBy(10.dp),
+                        ) {
+                            CircularProgressIndicator()
+                            Text("Memuat laporan dari server...")
+                        }
+                    }
+                }
 
-            KotakUrutanPadding()
+                DaftarUiState.Kosong -> {
+                    Box(
+                        modifier = Modifier.fillMaxWidth().weight(1f),
+                        contentAlignment = Alignment.Center,
+                    ) {
+                        Column(
+                            horizontalAlignment = Alignment.CenterHorizontally,
+                            verticalArrangement = Arrangement.spacedBy(10.dp),
+                        ) {
+                            Text("Belum ada laporan tersedia.")
+                            Button(onClick = daftarViewModel::muatUlang) {
+                                Text("Muat Ulang")
+                            }
+                        }
+                    }
+                }
 
-            Text(
-                text = laporanDipilih?.let { "Dipilih: [${it.id}] ${it.judul}" }
-                    ?: "Daftar Laporan (${daftarTampil.size} item, terbaru di atas)",
-                style = MaterialTheme.typography.labelLarge,
-                fontWeight = FontWeight.Medium,
-                color = MaterialTheme.colorScheme.primary,
-            )
+                is DaftarUiState.Gagal -> {
+                    Box(
+                        modifier = Modifier.fillMaxWidth().weight(1f),
+                        contentAlignment = Alignment.Center,
+                    ) {
+                        Column(
+                            horizontalAlignment = Alignment.CenterHorizontally,
+                            verticalArrangement = Arrangement.spacedBy(10.dp),
+                        ) {
+                            Text(
+                                text = state.pesan,
+                                color = MaterialTheme.colorScheme.error,
+                            )
+                            Button(onClick = daftarViewModel::muatUlang) {
+                                Text("Coba lagi")
+                            }
+                        }
+                    }
+                }
 
-            LazyColumn(
-                modifier = Modifier.fillMaxWidth().weight(1f),
-                contentPadding = PaddingValues(bottom = 80.dp),
-                verticalArrangement = Arrangement.spacedBy(10.dp),
-            ) {
-                items(
-                    items = daftarTampil,
-                    key = { it.id },
-                ) { item ->
-                    KartuLaporan(
-                        laporan = item,
-                        ringkas = modeRingkas,
-                        onKlik = {
-                            laporanDipilih = it
-                            onPilihLaporan(it)
+                is DaftarUiState.Berhasil -> {
+                    val daftarTampil = remember(state.daftar, hanyaBelumSelesai) {
+                        if (hanyaBelumSelesai) {
+                            state.daftar.laporanBelumSelesaiTerbaru()
+                        } else {
+                            state.daftar.sortedByDescending { it.timestamp }
+                        }
+                    }
+
+                    TombolAksi(
+                        labelUtama = if (hanyaBelumSelesai) "Belum Selesai (${daftarTampil.size})" else "Semua (${daftarTampil.size})",
+                        labelSekunder = if (modeRingkas) "Mode Lengkap" else "Mode Ringkas",
+                        labelTeks = "Muat Ulang",
+                        onUtama = { hanyaBelumSelesai = !hanyaBelumSelesai },
+                        onSekunder = { modeRingkas = !modeRingkas },
+                        onTeks = {
+                            laporanDipilih = null
+                            daftarViewModel.muatUlang()
                         },
                     )
+
+                    KotakUrutanPadding()
+
+                    Text(
+                        text = laporanDipilih?.let { "Dipilih: [${it.id}] ${it.judul}" }
+                            ?: "Daftar Laporan (${daftarTampil.size} item dari API, terbaru di atas)",
+                        style = MaterialTheme.typography.labelLarge,
+                        fontWeight = FontWeight.Medium,
+                        color = MaterialTheme.colorScheme.primary,
+                    )
+
+                    LazyColumn(
+                        modifier = Modifier.fillMaxWidth().weight(1f),
+                        contentPadding = PaddingValues(bottom = 80.dp),
+                        verticalArrangement = Arrangement.spacedBy(10.dp),
+                    ) {
+                        items(
+                            items = daftarTampil,
+                            key = { it.id },
+                        ) { item ->
+                            KartuLaporan(
+                                laporan = item,
+                                ringkas = modeRingkas,
+                                onKlik = {
+                                    laporanDipilih = it
+                                    onPilihLaporan(it)
+                                },
+                            )
+                        }
+                    }
                 }
             }
         }

@@ -10,43 +10,37 @@
 - `shared/src/commonMain/kotlin/com/example/laporkampus/Platform.kt`: deklarasi `expect fun getPlatform(): Platform`
 - `shared/src/androidMain/kotlin/com/example/laporkampus/Platform.android.kt`: implementasi `actual fun getPlatform()` untuk Android
 - `shared/src/jvmMain/kotlin/com/example/laporkampus/Platform.jvm.kt`: implementasi `actual fun getPlatform()` untuk Desktop JVM
-- `shared/src/commonMain/kotlin/com/example/laporkampus/Greeting.kt`: menampilkan `"Halo, M Faza Prasetyo!"` dan nama platform dari `expect`/`actual`
 
 ### Pertemuan 2 (Model, Null Safety, Coroutines, Flow, OOP)
-- `shared/src/commonMain/kotlin/com/example/laporkampus/model/Laporan.kt`: `Laporan`, `StatusLaporan` (termasuk `Ditolak(alasan)`), `label()`, `ringkas()`, `adaFoto()` (tanpa `!!`)
-- `shared/src/commonMain/kotlin/com/example/laporkampus/model/PemesananLapangan.kt`: entitas utama tema kelompok 19 (Pemesanan Lapangan Olahraga)
-- `shared/src/commonMain/kotlin/com/example/laporkampus/model/NetworkResult.kt`: `sealed class NetworkResult` (`Loading`, `Success`, `Error`) + `tanganiHasil()` dengan `when`
-- `shared/src/commonMain/kotlin/com/example/laporkampus/coroutines/LaporanCoroutines.kt`: perbandingan berurutan vs `async`/`await` bersamaan, `async {}.await()`, dan `muatDetail` dengan `withContext(Dispatchers.IO)`
-- `shared/src/commonMain/kotlin/com/example/laporkampus/flow/SumberLaporanPalsu.kt`: `aliranStatus`, perbaikan `map` + `filter`, dan `pantau()` dengan `copy(status = ...)`
+- `model/Laporan.kt`, `model/PemesananLapangan.kt`, `model/NetworkResult.kt`
+- `coroutines/LaporanCoroutines.kt`, `flow/SumberLaporanPalsu.kt`
 
 ### Pertemuan 3 (Compose Multiplatform, Layout, Modifier, LazyColumn, Collections)
-- `shared/src/commonMain/kotlin/com/example/laporkampus/ui/SapaanPelapor.kt`: `SapaanPelapor` dan `TombolAksi` (`Button`, `OutlinedButton`, `TextButton`)
-- `shared/src/commonMain/kotlin/com/example/laporkampus/ui/KomponenLaporan.kt`: `BarisLokasi` (`weight(2f)` / `weight(1f)`), `LabelStatus`, `FotoLaporan` (`Box` layering), `KotakUrutanPadding`, `KartuLaporan`
-- `shared/src/commonMain/kotlin/com/example/laporkampus/ui/LayarDaftar.kt`: `LayarDaftar` (`spacedBy`, `SpaceBetween`, `Center`), `DaftarDenganColumnForEach`, `LayarUtama`
-- `shared/src/commonMain/kotlin/com/example/laporkampus/util/Pertemuan3Util.kt`: fungsi `ulangi(kali, aksi)` dan `buatContohLaporan(200)`
-- `shared/src/commonMain/kotlin/com/example/laporkampus/model/Produk.kt`: latihan Collections `filter`, `sortedBy`, `map`
+- `ui/SapaanPelapor.kt`, `ui/KomponenLaporan.kt`, `ui/LayarDaftar.kt`, `util/Pertemuan3Util.kt`, `model/Produk.kt`
 
 ### Pertemuan 4 (State, State Hoisting, ViewModel, MVVM, StateFlow)
-- `shared/src/commonMain/kotlin/com/example/laporkampus/ui/KolomTeks.kt`: komponen input *stateless* (`nilai` turun, `onUbah` naik)
-- `shared/src/commonMain/kotlin/com/example/laporkampus/ui/FormLaporanUiState.kt`: `UiState` dengan properti terhitung `galatJudul` (judul min. 3 huruf) dan `bisaKirim`
-- `shared/src/commonMain/kotlin/com/example/laporkampus/ui/FormLaporanViewModel.kt`: `ViewModel` dengan `StateFlow` dan `tandaiSelesaiDiproses()`
-- `shared/src/commonMain/kotlin/com/example/laporkampus/ui/FormLaporanScreen.kt`: form terhubung ke `FormLaporanViewModel` + `LaunchedEffect`
-- `shared/src/commonMain/kotlin/com/example/laporkampus/data/PenyimpananLaporan.kt`: `StateFlow` bersama (`daftar`, `cariLaporan(id)`, `ubahStatus(id, statusBaru)`, `tambah`)
+- `ui/KolomTeks.kt`, `ui/FormLaporanUiState.kt`, `ui/FormLaporanViewModel.kt`, `ui/FormLaporanScreen.kt`, `data/PenyimpananLaporan.kt`
 
 ### Pertemuan 5 (Navigation Compose, `@Serializable` Routes, BottomBar, Detail Screen)
-- `shared/src/commonMain/kotlin/com/example/laporkampus/navigasi/Rute.kt`: 5 rute bertipe (`RuteDaftar`, `RuteDetail(id)`, `RuteForm`, `RutePeta`, `RuteProfil`) + `pindahTab()`
-- `shared/src/commonMain/kotlin/com/example/laporkampus/ui/DetailUiState.kt` & `DetailViewModel.kt`: 3 keadaan (`Memuat`, `Ada`, `TidakDitemukan`) dengan pengamatan reaktif `cariLaporan(id)`
-- `shared/src/commonMain/kotlin/com/example/laporkampus/ui/LayarDetail.kt`: layar detail laporan + tombol ubah status (`Diproses` / `Selesai`)
-- `shared/src/commonMain/kotlin/com/example/laporkampus/ui/LayarTabTambahan.kt`: `LayarPeta` dan `LayarProfil` untuk menu bawah 3 tab
-- `shared/src/commonMain/kotlin/com/example/laporkampus/App.kt`: `NavHost`, `NavigationBar` 3 tab, serta ekstraksi parameter dengan `toRoute<RuteDetail>()`
-- `shared/src/commonTest/kotlin/com/example/laporkampus/Pertemuan5Test.kt`: unit test serialisasi rute, `DetailViewModel`, dan `tandaiSelesaiDiproses()`
+- `navigasi/Rute.kt`, `ui/DetailUiState.kt`, `ui/DetailViewModel.kt`, `ui/LayarDetail.kt`, `ui/LayarTabTambahan.kt`, `App.kt`
+
+### Pertemuan 6 (HTTP, REST, DTO, Ktor Client, Repository Jaringan, 4 Keadaan Layar)
+- **Alamat API**: `https://jsonplaceholder.typicode.com` (`/posts`, `/posts/{id}`, `POST /posts`)
+- **Engine Ktor**: `ktor-client-okhttp` (`androidMain`) dan `ktor-client-cio` (`jvmMain`), plus `<uses-permission android:name="android.permission.INTERNET" />` di `AndroidManifest.xml`
+- `jaringan/StatusHttp.kt`: `artiStatus(kode)` termasuk cabang `3xx` (`300..399`)
+- `jaringan/PesanError.kt`: `pesanUntuk(galat)` untuk error jaringan/HTTP/serialisasi/mode pesawat
+- `jaringan/LaporanDto.kt` & `PemesananDto.kt`: DTO `@Serializable` + `keLaporan()`
+- `jaringan/LaporanApi.kt`: `buatClient()` (`ignoreUnknownKeys`, timeout 10 detik) dan `LaporanApi` (`ambilSemua`, `ambilSatu`, `kirim`)
+- `data/SumberLaporanJaringan.kt`: repository jaringan untuk muat daftar, ambil detail, dan kirim laporan (`"Laporan terkirim"`)
+- `ui/DaftarUiState.kt` & `DaftarViewModel.kt`: `sealed interface` dengan 4 keadaan (`Memuat`, `Kosong`, `Berhasil`, `Gagal`)
+- `shared/src/commonTest/kotlin/com/example/laporkampus/Pertemuan6Test.kt`: unit test REST/DTO, error `ignoreUnknownKeys = false`, dan Ktor live/offline
 
 ## Peta Navigasi
 ```text
 NavigationBar (pindahTab: popUpTo startDestination + saveState + launchSingleTop + restoreState)
- ├── RuteDaftar (LayarUtama)
+ ├── RuteDaftar (LayarUtama: Memuat / Kosong / Berhasil / Gagal + Coba lagi)
  │    ├── klik KartuLaporan ──> RuteDetail(id) (LayarDetail) ── Kembali ──> RuteDaftar
- │    └── klik + Buat Laporan ─> RuteForm (FormLaporanScreen) ── selesai ─> RuteDaftar
+ │    └── klik + Buat Laporan ─> RuteForm (FormLaporanScreen -> sumber.kirim) ── "Laporan terkirim" ─> RuteDaftar
  ├── RutePeta (LayarPeta)
  │    └── klik lokasi ────────> RuteDetail(id) (LayarDetail) ── Kembali ──> RutePeta
  └── RuteProfil (LayarProfil)
@@ -67,14 +61,8 @@ NavigationBar (pindahTab: popUpTo startDestination + saveState + launchSingleTop
   ```
 
 ## Tangkapan Layar Aplikasi
+### Pertemuan 6 (Data API Live via Ktor Client)
+![Screenshot P6 Desktop](screenshot-p6-desktop.png)
+
 ### Pertemuan 5 (Navigation Compose + BottomBar 3 Tab)
 ![Screenshot P5 Desktop](screenshot-p5-desktop.png)
-
-### Pertemuan 4 (LayarUtama + FAB Buat Laporan)
-![Screenshot P4 Desktop](screenshot-p4-desktop.png)
-
-### Pertemuan 3 (LayarUtama Compose Multiplatform)
-![Screenshot P3 Desktop](screenshot-p3-desktop.png)
-
-### Pertemuan 1 (Expect/Actual Awal)
-![Screenshot Desktop](screenshot-desktop.png)

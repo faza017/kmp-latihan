@@ -53,4 +53,8 @@ object PenyimpananLaporan {
     fun resetUntukUji(awal: List<Laporan> = buatContohLaporan(10)) {
         _daftar.value = awal
     }
+
+    fun gantiDaftar(daftarBaru: List<Laporan>) {
+        _daftar.value = daftarBaru
+    }
 }

@@ -22,18 +22,21 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
+import com.example.laporkampus.data.SumberLaporanJaringan
 
 @Composable
 fun FormLaporanScreen(
-    viewModel: FormLaporanViewModel = viewModel { FormLaporanViewModel() },
+    viewModel: FormLaporanViewModel = viewModel {
+        FormLaporanViewModel(sumberJaringan = SumberLaporanJaringan())
+    },
     onKembali: () -> Unit,
     onSelesai: () -> Unit = onKembali,
     modifier: Modifier = Modifier,
 ) {
     val state by viewModel.uiState.collectAsState()
 
-    LaunchedEffect(state.berhasilDikirim) {
-        if (state.berhasilDikirim) {
+    LaunchedEffect(state.pesanSukses) {
+        if (state.pesanSukses == "Laporan terkirim") {
             viewModel.tandaiSelesaiDiproses()
             onSelesai()
         }
@@ -98,10 +101,11 @@ fun FormLaporanScreen(
                 enabled = state.bisaKirim,
                 modifier = Modifier.weight(1f),
             ) {
-                Text("Kirim Laporan")
+                Text(if (state.sedangMengirim) "Mengirim..." else "Kirim Laporan")
             }
             OutlinedButton(
                 onClick = viewModel::kosongkan,
+                enabled = !state.sedangMengirim,
             ) {
                 Text("Kosongkan")
             }
